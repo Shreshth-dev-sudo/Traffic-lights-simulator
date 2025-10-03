@@ -1,0 +1,116 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Use min-height to ensure it centers even with more content */
+    margin: 0;
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+    color: #333;
+    flex-direction: column; /* Allow content to stack vertically */
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #34495e;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.traffic-light-container {
+    padding: 20px;
+    border: 1px solid #333;
+    background-color: #333;
+    border-radius: 15px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.light-post {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Space between lights */
+}
+
+.light {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid #000;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease; /* Smooth transitions */
+}
+
+/* Base colors when lights are OFF */
+.red-off { background-color: #3f0000; }
+.yellow-off { background-color: #3f3f00; }
+.green-off { background-color: #003f00; }
+
+/* Colors when lights are ON */
+.red-on { background-color: red; box-shadow: 0 0 25px 8px red; }
+.yellow-on { background-color: yellow; box-shadow: 0 0 25px 8px yellow; }
+.green-on { background-color: green; box-shadow: 0 0 25px 8px green; }
+
+/* Control Buttons */
+.controls {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.control-button {
+    padding: 10px 20px;
+    margin: 0 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.control-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.control-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.control-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Button specific colors */
+.red-bg { background-color: #c0392b; }
+.yellow-bg { background-color: #f1c40f; }
+.green-bg { background-color: #27ae60; }
+
+.status-message {
+    margin-top: 15px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #e74c3c; /* Default for override */
+}
+
+.status-message.normal {
+    color: #2ecc71; /* For normal operation */
+}
